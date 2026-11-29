@@ -19,15 +19,28 @@
     <nav class="navbar navbar-expand-lg border-bottom sticky-top top-navbar px-3 px-lg-4">
         <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
             <!-- Brand & Academic Badge -->
-            <div class="d-flex align-items-center gap-3">
-                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="index.html">
-                    <span class="brand-icon"><i class="bi bi-cpu-fill"></i></span>
-                    <span>Emerging Technology Trend Identifier</span>
-                </a>
-                <span class="badge academic-badge d-none d-md-inline-flex align-items-center gap-1">
-                    <i class="bi bi-mortarboard-fill"></i> Students &amp; Faculty • Open Source
-                </span>
-            </div>
+            <div class="d-flex align-items-center gap-2 flex-grow-1 flex-lg-grow-0">
+                <!-- Mobile Menu Toggle -->
+                 <button class="btn btn-outline-secondary d-lg-none"
+                 type="button"
+                 data-bs-toggle="offcanvas"
+                 data-bs-target="#mobileSidebarDrawer"
+                 aria-controls="mobileSidebarDrawer"
+                 aria-label="Toggle menu">
+                 <i class="bi bi-list fs-5"></i>
+             </button>
+
+             <!-- Brand -->
+             <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="index.html">
+                 <span class="brand-icon"><i class="bi bi-cpu-fill"></i></span>
+                 <span>Emerging Technology Trend Identifier</span>
+             </a>
+
+             <span class="badge academic-badge d-none d-md-inline-flex align-items-center gap-1">
+                 <i class="bi bi-mortarboard-fill"></i> Students &amp; Faculty • Open Source
+             </span>
+
+             </div>
 
             <!-- Feed Search Input -->
             <div class="search-wrapper flex-grow-1 flex-md-grow-0">
@@ -52,70 +65,85 @@
         <div class="row">
 
             <!-- LEFT SIDEBAR -->
-            <aside class="col-lg-3 col-xl-2 border-end p-3 p-lg-4 sidebar-panel">
-                <div class="mb-4">
-                    <div class="sidebar-section-title">Workspace</div>
-                    <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="index.html">
-                                <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active d-flex align-items-center gap-2" href="feeds.html">
-                                <i class="bi bi-rss-fill"></i> Data Sources / Feeds
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center justify-content-between" href="saved.html">
-                                <span class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
-                                </span>
-                                <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="settings.html">
-                                <i class="bi bi-gear-fill"></i> Settings
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+            <aside class="offcanvas-lg offcanvas-start col-lg-3 col-xl-2 border-end sidebar-panel p-3 p-lg-4"
+             tabindex="-1"
+             id="mobileSidebarDrawer">
+                 <div class="offcanvas-header d-lg-none border-bottom pb-2 mb-3">
+                     <h5 class="offcanvas-title fw-bold mb-0">Menu &amp; Filters</h5>
 
-                <hr class="border-secondary-subtle">
+                     <button type="button"
+                         class="btn-close"
+                         data-bs-dismiss="offcanvas"
+                         data-bs-target="#mobileSidebarDrawer"
+                         aria-label="Close">
+                     </button>
+                 </div>
 
-                <!-- Feed Filters -->
-                <div class="sidebar-section-title">Feed Controls</div>
+                 <div class="offcanvas-body d-flex flex-column p-0">
+                     <div class="mb-4">
+                         <div class="sidebar-section-title">Workspace</div>
+                             <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
+                                 <li class="nav-item">
+                                     <a class="nav-link d-flex align-items-center gap-2" href="index.html">
+                                     <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                                     </a>
+                                 </li>
+                                 <li class="nav-item">
+                                     <a class="nav-link active d-flex align-items-center gap-2" href="feeds.html">
+                                     <i class="bi bi-rss-fill"></i> Data Sources / Feeds
+                                     </a>
+                                 </li>
+                                 <li class="nav-item">
+                                     <a class="nav-link d-flex align-items-center justify-content-between" href="saved.html">
+                                     <span class="d-flex align-items-center gap-2">
+                                     <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
+                                     </span>
+                                     <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
+                                     </a>
+                                 </li>
+                                 <li class="nav-item">
+                                     <a class="nav-link d-flex align-items-center gap-2" href="settings.html">
+                                     <i class="bi bi-gear-fill"></i> Settings
+                                     </a>
+                                 </li>
+                             </ul>
+                         </div>
 
-                <div class="mb-3">
-                    <label for="feedTypeFilter" class="form-label small fw-semibold text-light-emphasis">
-                        <i class="bi bi-funnel me-1 text-primary"></i> Source Type
-                    </label>
-                    <select id="feedTypeFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
-                        <option value="All">All Source Types</option>
-                        <option value="Research Paper">Research Papers</option>
-                        <option value="Tech News">Tech News</option>
-                    </select>
-                </div>
+                     <hr class="border-secondary-subtle">
 
-                <div class="mb-4">
-                    <label for="feedStatusFilter" class="form-label small fw-semibold text-light-emphasis">
-                        <i class="bi bi-activity me-1 text-success"></i> Feed Status
-                    </label>
-                    <select id="feedStatusFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
-                        <option value="All">All Statuses</option>
-                        <option value="Active">Active Only</option>
-                        <option value="Paused">Paused Only</option>
-                    </select>
-                </div>
+                     <!-- Feed Filters -->
+                     <div class="sidebar-section-title">Feed Controls</div>
 
-                <button id="resetFeedsFilterBtn" class="btn btn-outline-secondary btn-sm w-100">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Feed Filters
-                </button>
+                         <div class="mb-3">
+                             <label for="feedTypeFilter" class="form-label small fw-semibold text-light-emphasis">
+                                 <i class="bi bi-funnel me-1 text-primary"></i> Source Type
+                             </label>
+                         <select id="feedTypeFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
+                             <option value="All">All Source Types</option>
+                             <option value="Research Paper">Research Papers</option>
+                             <option value="Tech News">Tech News</option>
+                         </select>
+                     </div>
+
+                     <div class="mb-4">
+                         <label for="feedStatusFilter" class="form-label small fw-semibold text-light-emphasis">
+                             <i class="bi bi-activity me-1 text-success"></i> Feed Status
+                         </label>
+                         <select id="feedStatusFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
+                             <option value="All">All Statuses</option>
+                             <option value="Active">Active Only</option>
+                             <option value="Paused">Paused Only</option>
+                         </select>
+                     </div>
+
+                     <button id="resetFeedsFilterBtn" class="btn btn-outline-secondary btn-sm w-100">
+                         <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Feed Filters
+                     </button>
+            </div>
             </aside>
 
             <!-- MAIN CONTENT -->
-            <main class="col-lg-9 col-xl-10 p-3 p-lg-4">
+            <main class="col-lg-9 col-xl-10 p-3 p-lg-4 min-width-0">
 
                 <!-- Page Header -->
                 <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
@@ -165,21 +193,26 @@
                                     <option value="Tech News">Tech News</option>
                                 </select>
                             </div>
-                            <div class="col-md-5">
-                                <label for="feedUrl" class="form-label small fw-semibold">API / Feed Endpoint URL</label>
-                                <div class="input-group input-group-sm">
-                                    <input
-                                        type="url"
-                                        id="feedUrl"
-                                        class="form-control bg-dark border-secondary-subtle"
-                                        placeholder="https://api.example.com/v1/articles"
-                                        required
-                                    >
-                                    <button type="submit" class="btn btn-success">
-                                        <i class="bi bi-plus-lg me-1"></i>Add Source
-                                    </button>
-                                </div>
+                            
+                            <div class="col-12 col-md-5">
+                                <label for="feedUrl" class="form-label small fw-semibold">
+                                     API / Feed Endpoint URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="feedUrl"
+                                    class="form-control form-control-sm bg-dark border-secondary-subtle"
+                                    placeholder="https://api.example.com/v1/articles"
+                                    required>
                             </div>
+
+                            <div class="col-12 d-grid d-sm-flex justify-content-sm-end">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-plus-lg me-1"></i>
+                                    Add Source
+                                </button>
+                            </div>          
                         </form>
                     </div>
                 </div>
