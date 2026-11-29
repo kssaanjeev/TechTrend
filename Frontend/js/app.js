@@ -53,8 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const isSaved = savedSet.has(String(a.id));
       const href = safeUrl(a.url);
       const pills = (a.keywords || []).map((k) =>
-        `<span class="keyword-pill" data-keyword="${String(k).replaceAll('"', """)}">${k}</span>`
+        `<span class="keyword-pill" data-keyword="${String(k).replaceAll('"', '')}">${k}</span>`
       ).join("");
+
       const citation = a.citation || `${a.title || "Untitled"} (${a.source || "Source"}, ${a.date || ""})`;
 
       return `
@@ -70,10 +71,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="small mb-2">${a.summary || ""}</p>
           <div class="mb-3">${pills}</div>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-sm ${isSaved ? "btn-primary" : "btn-outline-primary"}" data-save-id="${String(a.id).replaceAll('"', """)}">
-              <i class="bi ${isSaved ? "bi-bookmark-check-fill" : "bi-bookmark-plus"} me-1"></i>${isSaved ? "Saved" : "Save"}
+            <button type="button" class="btn btn-sm ${isSaved ? "btn-primary" : "btn-outline-primary"}" data-save-id="${String(a.id).replaceAll('"', '')}">
+              <i class="bi ${isSaved ? "bi-bookmark-check-fill": "bi-bookmark-plus"} me-1"></i>${isSaved ? "Saved" : "Save"}
             </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-citation="${String(citation).replaceAll('"', """)}">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-citation="${String(citation).replaceAll('"', '')}">
               <i class="bi bi-quote me-1"></i>Copy Citation
             </button>
             <a href="${href}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
