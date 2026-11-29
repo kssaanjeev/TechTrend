@@ -38,8 +38,24 @@ function bindSavedEvents() {
         renderSavedReadingList();
         triggerToast("Cleared all saved reading items.");
     });
-}
+    const savedContainer = document.getElementById("savedArticlesContainer");
+    savedContainer?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
 
+        if (!button || !savedContainer.contains(button)) return;
+
+        const articleId = button.dataset.articleId;
+        const action = button.dataset.action;
+
+        if (action === "copy-citation") {
+            handleCopySavedCitation(articleId);
+        }
+
+        if (action === "remove-article") {
+            handleRemoveSavedArticle(articleId);
+        }
+    });
+}
 function getBookmarkedArticles() {
     const savedIds = getSavedIds();
     return savedPageState.articles.filter(article => savedIds.has(article.id));
@@ -116,7 +132,7 @@ function renderSavedReadingList() {
         return `
             <article class="article-card">
                 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                    <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="d-flex flex-column flex-sm-row flex-wrap align-items-stretch align-items-sm-center gap-2">
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
                             ${escapeText(article.category)}
                         </span>
@@ -131,8 +147,9 @@ function renderSavedReadingList() {
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-secondary"
-                            onclick="handleCopySavedCitation('${article.id}')"
+                            class="btn btn-sm btn-outline-secondary w-100 w-sm-auto"
+                            data-action="copy-citation"
+                            data-article-id="${escapeText(article.id)}"
                             title="Copy citation in selected format"
                         >
                             <i class="bi bi-quote me-1"></i>Copy Citation
@@ -149,8 +166,9 @@ function renderSavedReadingList() {
 
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-danger"
-                            onclick="handleRemoveSavedArticle('${article.id}')"
+                            class="btn btn-sm btn-outline-danger w-100 w-sm-auto"
+                            data-action="remove-article"
+                            data-article-id="${escapeText(article.id)}"
                             title="Remove from Saved Reading List"
                         >
                             <i class="bi bi-bookmark-x me-1"></i>Remove
