@@ -18,7 +18,18 @@
     <!-- TOP NAVIGATION BAR -->
     <nav class="navbar navbar-expand-lg border-bottom sticky-top top-navbar px-3 px-lg-4">
         <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 flex-grow-1 flex-lg-grow-0">
+<!-- Mobile Menu Toggle -->
+                <button class="btn btn-outline-secondary d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileSidebarDrawer"
+                    aria-controls="mobileSidebarDrawer"
+                    aria-label="Toggle menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+
+                <!-- Brand -->
                 <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="index.html">
                     <span class="brand-icon"><i class="bi bi-cpu-fill"></i></span>
                     <span>Emerging Technology Trend Identifier</span>
@@ -27,7 +38,6 @@
                     <i class="bi bi-mortarboard-fill"></i> Students &amp; Faculty • Open Source
                 </span>
             </div>
-
             <!-- Search Saved Reading List -->
             <div class="search-wrapper flex-grow-1 flex-md-grow-0">
                 <div class="input-group input-group-sm">
@@ -51,82 +61,94 @@
         <div class="row">
 
             <!-- LEFT SIDEBAR -->
-            <aside class="col-lg-3 col-xl-2 border-end p-3 p-lg-4 sidebar-panel">
-                <div class="mb-4">
-                    <div class="sidebar-section-title">Workspace</div>
-                    <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="index.html">
-                                <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="feeds.html">
-                                <i class="bi bi-rss-fill"></i> Data Sources / Feeds
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active d-flex align-items-center justify-content-between" href="saved.html">
-                                <span class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
-                                </span>
-                                <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="settings.html">
-                                <i class="bi bi-gear-fill"></i> Settings
-                            </a>
-                        </li>
-                    </ul>
+            <aside class="offcanvas-lg offcanvas-start col-lg-3 col-xl-2 border-end sidebar-panel"
+                tabindex="-1"
+                id="mobileSidebarDrawer"
+                aria-labelledby="mobileSidebarLabel">
+                <div class="offcanvas-header d-lg-none">
+                    <h5 class="offcanvas-title" id="mobileSidebarLabel">Workspace</h5>
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
                 </div>
+
+                <div class="offcanvas-body d-flex flex-column p-3 p-lg-4">
+                    <div class="mb-4">
+                        <div class="sidebar-section-title">Workspace</div>
+                        <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" href="index.html">
+                                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                                </a>
+                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex align-items-center gap-2" href="feeds.html">
+                                        <i class="bi bi-rss-fill"></i> Data Sources / Feeds
+                                    </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active d-flex align-items-center justify-content-between" href="saved.html">
+                                    <span class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
+                                    </span>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" href="settings.html">
+                                    <i class="bi bi-gear-fill"></i> Settings
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
 
                 <hr class="border-secondary-subtle">
 
                 <!-- Reading List Filters -->
                 <div class="sidebar-section-title">Reading List Filters</div>
 
-                <div class="mb-3">
-                    <label for="savedCategoryFilter" class="form-label small fw-semibold text-light-emphasis">
-                        <i class="bi bi-folder2-open me-1 text-primary"></i> Topic Category
-                    </label>
-                    <select id="savedCategoryFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
-                        <option value="All">All Topics</option>
-                        <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
-                        <option value="Quantum Computing">Quantum Computing</option>
-                        <option value="Cybersecurity">Cybersecurity</option>
-                        <option value="Edge & Hardware Systems">Edge &amp; Hardware Systems</option>
-                    </select>
-                </div>
+                    <div class="mb-3">
+                        <label for="savedCategoryFilter" class="form-label small fw-semibold text-light-emphasis">
+                            <i class="bi bi-folder2-open me-1 text-primary"></i> Topic Category
+                        </label>
+                        <select id="savedCategoryFilter" class="form-select form-select-sm bg-dark border-secondary-subtle">
+                            <option value="All">All Topics</option>
+                            <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                            <option value="Quantum Computing">Quantum Computing</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Edge & Hardware Systems">Edge &amp; Hardware Systems</option>
+                        </select>
+                    </div>
 
-                <div class="mb-4">
-                    <label for="citationFormatSelect" class="form-label small fw-semibold text-light-emphasis">
-                        <i class="bi bi-quote me-1 text-info"></i> Citation Format
-                    </label>
-                    <select id="citationFormatSelect" class="form-select form-select-sm bg-dark border-secondary-subtle">
-                        <option value="APA" selected>APA Style</option>
-                        <option value="IEEE">IEEE Style</option>
-                        <option value="BibTeX">BibTeX Entry</option>
-                    </select>
-                </div>
+                    <div class="mb-4">
+                        <label for="citationFormatSelect" class="form-label small fw-semibold text-light-emphasis">
+                            <i class="bi bi-quote me-1 text-info"></i> Citation Format
+                        </label>
+                        <select id="citationFormatSelect" class="form-select form-select-sm bg-dark border-secondary-subtle">
+                            <option value="APA" selected>APA Style</option>
+                            <option value="IEEE">IEEE Style</option>
+                            <option value="BibTeX">BibTeX Entry</option>
+                        </select>
+                    </div>
 
-                <button id="clearAllSavedBtn" class="btn btn-outline-danger btn-sm w-100">
-                    <i class="bi bi-trash3 me-1"></i> Clear Saved List
-                </button>
+                    <button id="clearAllSavedBtn" class="btn btn-outline-danger btn-sm w-100">
+                        <i class="bi bi-trash3 me-1"></i> Clear Saved List
+                    </button>
+                </div>
             </aside>
 
             <!-- MAIN CONTENT -->
-            <main class="col-lg-9 col-xl-10 p-3 p-lg-4">
+            <main class="col-12 col-lg-9 col-xl-10 p-3 p-lg-4">
 
                 <!-- Page Header -->
-                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-end mb-4 gap-3">
                     <div>
                         <h2 class="fw-bold mb-1 fs-4">Saved Reading List &amp; Citations</h2>
                         <p class="text-secondary small mb-0">
                             Review bookmarked research papers and tech news, copy formatted citations, or export notes for seminars.
                         </p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 w-100 w-sm-auto">
                         <span class="badge bg-dark border border-secondary-subtle text-secondary py-2 px-3">
                             <i class="bi bi-bookmarks text-warning me-1"></i> Saved Items: <strong id="savedCountBadge">0</strong>
                         </span>
