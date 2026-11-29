@@ -16,14 +16,27 @@
     <!-- TOP NAVIGATION BAR -->
     <nav class="navbar navbar-expand-lg border-bottom sticky-top top-navbar px-3 px-lg-4">
         <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 flex-grow-1 flex-lg-grow-0">
+            <!-- Mobile Menu Toggle -->
+                <button class="btn btn-outline-secondary d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileSidebarDrawer"
+                    aria-controls="mobileSidebarDrawer"
+                    aria-label="Toggle menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+
+            <!-- Brand -->
                 <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="index.html">
                     <span class="brand-icon"><i class="bi bi-cpu-fill"></i></span>
                     <span>Emerging Technology Trend Identifier</span>
                 </a>
+
                 <span class="badge academic-badge d-none d-md-inline-flex align-items-center gap-1">
                     <i class="bi bi-mortarboard-fill"></i> Students &amp; Faculty • Open Source
                 </span>
+
             </div>
         </div>
     </nav>
@@ -33,46 +46,58 @@
         <div class="row">
 
             <!-- LEFT SIDEBAR -->
-            <aside class="col-lg-3 col-xl-2 border-end p-3 p-lg-4 sidebar-panel">
-                <div class="mb-4">
-                    <div class="sidebar-section-title">Workspace</div>
-                    <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="index.html">
-                                <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-2" href="feeds.html">
-                                <i class="bi bi-rss-fill"></i> Data Sources / Feeds
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center justify-content-between" href="saved.html">
-                                <span class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
-                                </span>
-                                <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active d-flex align-items-center gap-2" href="settings.html">
-                                <i class="bi bi-gear-fill"></i> Settings
-                            </a>
-                        </li>
-                    </ul>
+            <aside class="offcanvas-lg offcanvas-start col-lg-3 col-xl-2 border-end sidebar-panel"
+                tabindex="-1"
+                id="mobileSidebarDrawer"
+                aria-labelledby="mobileSidebarLabel">
+                <div class="offcanvas-header d-lg-none">
+                    <h5 class="offcanvas-title" id="mobileSidebarLabel">Workspace</h5>
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
                 </div>
 
-                <hr class="border-secondary-subtle">
+                <div class="offcanvas-body d-flex flex-column p-3 p-lg-4">
+                    <div class="mb-4">
+                    <div class="sidebar-section-title">Workspace</div>
+                        <ul class="nav nav-pills flex-column gap-1" id="sidebarNav">
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" href="index.html">
+                                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" href="feeds.html">
+                                    <i class="bi bi-rss-fill"></i> Data Sources / Feeds
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center justify-content-between" href="saved.html">
+                                    <span class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-bookmark-star-fill"></i> Saved Reading List
+                                    </span>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary" id="navSavedBadge">0</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active d-flex align-items-center gap-2" href="settings.html">
+                                    <i class="bi bi-gear-fill"></i> Settings
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
 
-                <div class="sidebar-section-title">About</div>
-                <p class="text-secondary small mb-0">
+                    <hr class="border-secondary-subtle">
+
+                    <div class="sidebar-section-title">About</div>
+                    <p class="text-secondary small mb-0">
                     Personalize your theme, layout density, and default research browsing filters.
-                </p>
+                    </p>
+                </div>
             </aside>
 
             <!-- MAIN CONTENT -->
-            <main class="col-lg-9 col-xl-10 p-3 p-lg-4 settings-main">
+            <main class="col-12 col-lg-9 col-xl-10 p-3 p-lg-4">
 
                 <!-- SETTINGS HEADER -->
                 <div class="settings-page-header mb-4">
@@ -248,7 +273,7 @@
 
     <!-- LOGIN MODAL -->
     <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content login-modal-content">
                 <div class="modal-header border-0 pb-0">
                     <div>
@@ -315,7 +340,7 @@
 
     <!-- PROFILE DETAILS MODAL -->
     <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content login-modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="profileModalLabel">My Profile</h5>
